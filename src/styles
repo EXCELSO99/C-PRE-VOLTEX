@@ -1,0 +1,253 @@
+/* ==========================================================================
+   C-PRE Voltex — Hoja de estilos principal (src/styles/voltex.css)
+   Secciones numeradas para localizar fallos rápido desde logs o inspección.
+   ========================================================================== */
+
+/* 1. Variables base y paletas de color (oscuro total + azul 3D por defecto) */
+:root,
+:root[data-theme="voltex-abyss"] {
+  --voltex-bg-void: #02050d;
+  --voltex-bg-abyss: #050d24;
+  --voltex-surface-1: rgba(7, 20, 54, 0.78);
+  --voltex-surface-2: rgba(11, 31, 77, 0.88);
+  --voltex-border: rgba(56, 189, 248, 0.24);
+  --voltex-accent: #2563eb;
+  --voltex-accent-glow: #38bdf8;
+  --voltex-text-primary: #e2e8f0;
+  --voltex-text-muted: #93c5fd;
+
+  --voltex-frame-width: 100vw;
+  --voltex-frame-height: 100vh;
+  --voltex-letterbox-color: #000000;
+  --voltex-depth-perspective: 1200px;
+}
+
+:root[data-theme="cobalt-nova"] {
+  --voltex-bg-abyss: #041330;
+  --voltex-surface-1: rgba(9, 32, 77, 0.8);
+  --voltex-surface-2: rgba(15, 52, 122, 0.9);
+  --voltex-accent: #0284c7;
+  --voltex-accent-glow: #7dd3fc;
+}
+
+:root[data-theme="midnight-indigo"] {
+  --voltex-bg-abyss: #080926;
+  --voltex-surface-1: rgba(18, 20, 66, 0.8);
+  --voltex-surface-2: rgba(30, 34, 107, 0.9);
+  --voltex-accent: #4f46e5;
+  --voltex-accent-glow: #a5b4fc;
+}
+
+/* 2. Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--voltex-letterbox-color);
+  color: var(--voltex-text-primary);
+  overflow: hidden;
+}
+
+/* 3. Escenario con franjas negras para redimensionamiento libre */
+.voltex-letterbox-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--voltex-letterbox-color);
+  overflow: hidden;
+}
+
+/* 4. Marco adaptable de la aplicación (px, % o vw/vh) */
+.voltex-viewport-frame {
+  position: relative;
+  width: var(--voltex-frame-width);
+  height: var(--voltex-frame-height);
+  max-width: 100vw;
+  max-height: 100vh;
+  background: radial-gradient(circle at 50% 35%, var(--voltex-surface-2), var(--voltex-bg-abyss) 62%, var(--voltex-bg-void) 100%);
+  border: 1px solid var(--voltex-border);
+  box-shadow: 0 0 60px rgba(2, 132, 199, 0.18);
+  overflow: hidden;
+  perspective: var(--voltex-depth-perspective);
+}
+
+/* 5. Lienzo espacial 3D */
+.voltex-space-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 6. Bienvenida obligatoria de 30s (siempre forzada en 3D) */
+.voltex-splash-gate {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 45%, rgba(14, 42, 108, 0.52), rgba(2, 5, 13, 0.92));
+}
+
+.voltex-splash-inner {
+  width: min(560px, 100%);
+  padding: 32px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--voltex-border);
+  background: var(--voltex-surface-1);
+  backdrop-filter: blur(10px);
+  transform: rotateX(6deg) translateZ(24px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 36px rgba(56, 189, 248, 0.2);
+  text-align: center;
+}
+
+.voltex-splash-kicker {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--voltex-accent-glow);
+}
+
+.voltex-splash-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+}
+
+.voltex-splash-subtitle {
+  margin: 10px 0 22px;
+  color: var(--voltex-text-muted);
+  font-size: 0.95rem;
+}
+
+.voltex-splash-progress-wrap {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(2, 5, 13, 0.85);
+  border: 1px solid var(--voltex-border);
+  overflow: hidden;
+}
+
+.voltex-splash-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--voltex-accent), var(--voltex-accent-glow));
+  transition: width 120ms linear;
+}
+
+.voltex-splash-timer {
+  display: inline-block;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--voltex-accent-glow);
+  font-weight: 600;
+}
+
+/* 7. Shell principal y barra superior */
+.voltex-app-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.voltex-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--voltex-surface-1);
+  border-bottom: 1px solid var(--voltex-border);
+}
+
+.voltex-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voltex-brand-name {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.voltex-mode-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  border: 1px solid var(--voltex-accent-glow);
+  color: var(--voltex-accent-glow);
+}
+
+.voltex-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.voltex-nav-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--voltex-border);
+  background: rgba(5, 13, 36, 0.7);
+  color: var(--voltex-text-primary);
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.voltex-nav-btn:hover,
+.voltex-nav-btn.is-active {
+  background: var(--voltex-surface-2);
+  border-color: var(--voltex-accent-glow);
+  transform: translateY(-1px);
+}
+
+/* 8. Área de trabajo y tarjetas con relieve 3D */
+.voltex-workspace {
+  padding: 16px;
+  overflow: auto;
+}
+
+.voltex-module-mount {
+  min-height: 100%;
+}
+
+.voltex-module-card {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--voltex-border);
+  background: var(--voltex-surface-1);
+  transform: rotateX(2deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* 9. Modo estático opcional (no afecta a .voltex-splash-gate) */
+:root[data-render-mode="static"] .voltex-splash-inner,
+:root[data-render-mode="static"] .voltex-module-card,
+:root[data-render-mode="static"] .voltex-nav-btn {
+  transform: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
