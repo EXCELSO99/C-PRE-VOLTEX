@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" data-render-mode="3d" data-theme="voltex-abyss">
+  <head>
+    <!-- 1. Metadatos base y codificación -->
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#030712" />
+    <meta
+      name="description"
+      content="C-PRE Voltex — Centro de mando operativo 3D, comercio global, inteligencia artificial, seguridad y ajustes en tiempo real."
+    />
+
+    <!-- 2. Identidad del proyecto -->
+    <title>C-PRE Voltex | Centro de Mando Operativo</title>
+
+    <!-- 3. Preconexión de fuentes y recursos (opcional en offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- 4. Variables CSS iniciales para evitar destello blanco al cargar -->
+    <style>
+      :root {
+        --voltex-bg-void: #02050d;
+        --voltex-bg-abyss: #050c1f;
+        --voltex-accent-blue: #1d4ed8;
+        --voltex-text-primary: #e2e8f0;
+        --voltex-frame-width: 100vw;
+        --voltex-frame-height: 100vh;
+        --voltex-letterbox-color: #000000;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--voltex-letterbox-color);
+        color: var(--voltex-text-primary);
+        overflow: hidden;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 5. Contenedor de franjas negras para redimensionamiento flexible -->
+    <div id="voltex-letterbox-stage" class="voltex-letterbox-stage" aria-live="polite">
+      <!-- 6. Marco adaptable de la aplicación (ancho/alto en px o porcentaje) -->
+      <div id="voltex-viewport-frame" class="voltex-viewport-frame">
+        <!-- 7. Capa de fondo 3D / espacial en azul oscuro -->
+        <canvas
+          id="voltex-space-canvas"
+          class="voltex-space-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <!-- 8. Pantalla de bienvenida obligatoria e ininterrumpida (30 segundos) -->
+        <section
+          id="voltex-splash-gate"
+          class="voltex-splash-gate"
+          data-duration-ms="30000"
+          data-locked="true"
+          aria-label="Bienvenida obligatoria de C-PRE Voltex"
+        >
+          <div class="voltex-splash-inner">
+            <p class="voltex-splash-kicker">INICIALIZANDO NÚCLEO</p>
+            <h1 class="voltex-splash-title">C-PRE Voltex</h1>
+            <p class="voltex-splash-subtitle">
+              Ecosistema operativo tridimensional — sincronizando módulos
+            </p>
+
+            <!-- Barra y contador de 30s (sin botón de omitir) -->
+            <div class="voltex-splash-progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+              <div id="voltex-splash-bar" class="voltex-splash-bar"></div>
+            </div>
+            <span id="voltex-splash-timer" class="voltex-splash-timer">30s</span>
+          </div>
+        </section>
+
+        <!-- 9. Aplicación principal (se habilita al completar los 30 segundos) -->
+        <div id="app" class="voltex-app-shell" hidden>
+          <!-- Cabecera de telemetría y estado -->
+          <header id="voltex-topbar" class="voltex-topbar">
+            <div class="voltex-brand-group">
+              <span class="voltex-brand-name">C-PRE Voltex</span>
+              <span id="voltex-mode-badge" class="voltex-mode-badge">3D ACTIVO</span>
+            </div>
+
+            <nav id="voltex-nav" class="voltex-nav" aria-label="Módulos principales">
+              <button type="button" data-module="command" class="voltex-nav-btn is-active">Mando</button>
+              <button type="button" data-module="commerce" class="voltex-nav-btn">Comercio</button>
+              <button type="button" data-module="marketing" class="voltex-nav-btn">Marketing</button>
+              <button type="button" data-module="ai" class="voltex-nav-btn">IA</button>
+              <button type="button" data-module="security" class="voltex-nav-btn">Seguridad</button>
+              <button type="button" data-module="search" class="voltex-nav-btn">Buscador</button>
+              <button type="button" data-module="settings" class="voltex-nav-btn">Ajustes</button>
+            </nav>
+          </header>
+
+          <!-- Área de módulos cargados dinámicamente -->
+          <main id="voltex-workspace" class="voltex-workspace">
+            <div id="voltex-module-mount" class="voltex-module-mount"></div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Aviso si JavaScript está deshabilitado -->
+    <noscript>
+      <div style="padding: 24px; color: #f8fafc; background: #02050d; text-align: center;">
+        C-PRE Voltex requiere JavaScript habilitado para operar el motor 3D y los módulos en tiempo real.
+      </div>
+    </noscript>
+
+    <!-- 11. Punto de entrada de Vite -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
