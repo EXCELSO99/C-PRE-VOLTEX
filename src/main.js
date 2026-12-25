@@ -2,8 +2,6 @@
  * Punto de entrada principal de C-PRE Voltex (src/main.js — v2 conectada).
  * Secciones numeradas para rastrear fallos de arranque o navegación en Render.
  */
-
-import './styles/voltex.css';
 import { voltexAudio } from './core/audioEngine.js';
 import {
   loadVoltexSettings,
